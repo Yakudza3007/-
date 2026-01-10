@@ -7,17 +7,17 @@ from sorting3 import price_mileage
 
 def save_to_txt(sorted_cars, filename, report_description=""):
     """
-        Сохраняет отсортированный список автомобилей в текстовый файл.
+    Сохраняет отсортированный список автомобилей в текстовый файл.
 
-        Параметры:
-        sorted_cars - отсортированный список словарей с данными об автомобилях.
-        filename - имя файла для сохранения.
-        report_description - необязательное описание отчета, добавляется в
-        начало файла.
+    Параметры:
+    sorted_cars - отсортированный список словарей с данными об автомобилях.
+    filename - имя файла для сохранения.
+    report_description - необязательное описание отчета, добавляется в
+    начало файла.
 
-        Возвращает:
-        bool - True если файл успешно сохранен, False при ошибке.
-        """
+    Возвращает:
+    bool - True если файл успешно сохранен, False при ошибке.
+    """
     try:
         with open(filename, 'w', encoding='utf-8') as file:
             if report_description:
@@ -59,13 +59,19 @@ while True:
                 print('3. Отчёт, сортирующий автомобили, в указанном вами '
                       'диапазоне, по цене + пробегу.')
                 print('4. Вернуться в главное меню')
-                sort_button = int(input('\nВыберите действие:'))
+                try:
+                    sort_button = int(input('\nВыберите действие:'))
+                except ValueError:
+                    print('\nОшибка: нужно ввести числа!')
+                    continue
+                    
                 if sort_button < 1 or sort_button > 4:
                     print('\nОшибка: введите числа из указанного диапазона!')
                     continue
+                    
                 if sort_button == 1:
-                    print('\nОтчёт, сортирующий автомобили по году выпуска(по '
-                          'убыванию) + цене(по возрастанию):')
+                    print('\nОтчёт, сортирующий автомобили по году выпуска('
+                          'по убыванию) + цене(по возрастанию):')
                     sorted_cars = year_price(list_cars.copy())
                     print('\nОтсортированная автотека выглядит так:')
                     for i, car in enumerate(sorted_cars, start=1):
@@ -77,27 +83,36 @@ while True:
                         print(f'Пробег автомобиля: {car["пробег"]}')
                         print(f'Цена: {car["цена"]}')
 
-                    print('\nХотите сохранить этот отчет в файл?')
-                    print('1. Да.')
-                    print('2. Нет.')
-                    save_choice = int(input('Выберите действие:'))
-                    if save_choice == 1:
-                        filename = input(
-                            'Введите имя файла (например: отчет1.txt): ')
-                        if not filename.endswith('.txt'):
-                            filename += '.txt'
-                        description = ('Отчёт, сортирующий автомобили по году '
-                                       'выпуска(по убыванию) + цене('
-                                       'по возрастанию)')
-                        save_to_txt(sorted_cars, filename, description)
+                    while True:
+                        try:
+                            print('\nХотите сохранить этот отчет в файл?')
+                            print('1. Да.')
+                            print('2. Нет.')
+                            save_choice = int(input('Выберите действие:'))
+                            if save_choice == 1:
+                                filename = input('Введите имя файла '
+                                                '(например: отчет1.txt): ')
+                                if not filename.endswith('.txt'):
+                                    filename += '.txt'
+                                description = ('Отчёт, сортирующий автомобили '
+                                              'по году выпуска(по убыванию) + '
+                                              'цене(по возрастанию)')
+                                save_to_txt(sorted_cars, filename, description)
+                                break
+                            elif save_choice == 2:
+                                break
+                            else:
+                                print('Ошибка: введите 1 или 2!')
+                        except ValueError:
+                            print('Ошибка: нужно ввести число!')
                     continue
 
                 if sort_button == 2:
                     while True:
                         choice_button = input('\nВведите марку, которая вас '
                                               'интересует("в" - чтобы '
-                                              'вернуться на шаг '
-                                              'назад):').lower()
+                                              'вернуться на шаг назад):')
+                        choice_button = choice_button.lower()
 
                         if choice_button == 'в':
                             print('\nВозвращаемся на шаг назад...')
@@ -107,22 +122,31 @@ while True:
                                                       choice_button)
 
                         if not sorted_cars:
-                            print(
-                                f'\nМашин марки "{
-                                choice_button.capitalize()}" не найдено.')
-                            print('Хотите выбрать другую марку?')
-                            print('1. Да.')
-                            print('2. Нет.')
-                            retry = int(input('Выберите действие:'))
+                            while True:
+                                try:
+                                    print(f'\nМашин марки "'
+                                          f'{choice_button.capitalize()}" '
+                                          f'не найдено.')
+                                    print('Хотите выбрать другую марку?')
+                                    print('1. Да.')
+                                    print('2. Нет.')
+                                    retry = int(input('Выберите действие:'))
+                                    if retry == 1:
+                                        break
+                                    elif retry == 2:
+                                        break
+                                    else:
+                                        print('Ошибка: введите 1 или 2!')
+                                except ValueError:
+                                    print('Ошибка: нужно ввести число!')
                             if retry == 2:
                                 break
                             continue
 
-                        print(
-                            f'\nОтчёт, сортирующий автомобили марки {
-                            choice_button.capitalize()} по типу кузова(по '
-                            f'возрастанию) + году выпуска(по убыванию) + цене('
-                            f'по возрастанию):')
+                        print(f'\nОтчёт, сортирующий автомобили марки '
+                              f'{choice_button.capitalize()} по типу кузова('
+                              f'по возрастанию) + году выпуска(по убыванию) + '
+                              f'цене(по возрастанию):')
                         print('\nОтсортированная автотека выглядит так:')
                         for i, car in enumerate(sorted_cars, start=1):
                             print(f'\nМашина №{i}:')
@@ -133,54 +157,82 @@ while True:
                             print(f'Пробег автомобиля: {car["пробег"]}')
                             print(f'Цена: {car["цена"]}')
 
-                        print('\nХотите сохранить этот отчет в файл?')
-                        print('1. Да.')
-                        print('2. Нет.')
-                        save_choice = int(input('Выберите действие:'))
-                        if save_choice == 1:
-                            filename = input('Введите имя файла (например: '
-                                             'отчет_марка.txt): ')
-                            if not filename.endswith('.txt'):
-                                filename += '.txt'
-                            description = (f'Отчёт, сортирующий автомобили '
-                                           f'марки {
-                                           choice_button.capitalize()} по '
-                                           f'типу кузова('
-                                           f'по возрастанию) + году выпуска('
-                                           f'по убыванию) + цене(по '
-                                           f'возрастанию)')
-                            save_to_txt(sorted_cars, filename, description)
+                        while True:
+                            try:
+                                print('\nХотите сохранить этот отчет в файл?')
+                                print('1. Да.')
+                                print('2. Нет.')
+                                save_choice = int(input('Выберите действие:'))
+                                if save_choice == 1:
+                                    filename = input('Введите имя файла '
+                                                    '(например: '
+                                                    'отчет_марка.txt): ')
+                                    if not filename.endswith('.txt'):
+                                        filename += '.txt'
+                                    description = (f'Отчёт, сортирующий '
+                                                  f'автомобили марки '
+                                                  f'{choice_button.capitalize()}'
+                                                  f' по типу кузова(по '
+                                                  f'возрастанию) + году '
+                                                  f'выпуска(по убыванию) + '
+                                                  f'цене(по возрастанию)')
+                                    save_to_txt(sorted_cars, filename, 
+                                               description)
+                                    break
+                                elif save_choice == 2:
+                                    break
+                                else:
+                                    print('Ошибка: введите 1 или 2!')
+                            except ValueError:
+                                print('Ошибка: нужно ввести число!')
 
-                        print('\nХотите выбрать другую марку для отчета?')
-                        print('1. Да.')
-                        print('2. Нет.')
-                        another = int(input('Выберите действие:'))
+                        while True:
+                            try:
+                                print('\nХотите выбрать другую марку для '
+                                      'отчета?')
+                                print('1. Да.')
+                                print('2. Нет.')
+                                another = int(input('Выберите действие:'))
+                                if another == 1:
+                                    break
+                                elif another == 2:
+                                    break
+                                else:
+                                    print('Ошибка: введите 1 или 2!')
+                            except ValueError:
+                                print('Ошибка: нужно ввести число!')
                         if another == 2:
                             break
 
                 if sort_button == 3:
                     while True:
                         try:
-                            print(
-                                '\nВведите диапазон цен для поиска '
-                                'автомобилей.')
-                            left_bound = int(input(
-                                '\nВведите левую границу диапазона ('
-                                'минимальная цена):'))
-                            right_bound = int(input(
-                                'Введите правую границу диапазона ('
-                                'максимальная цена):'))
+                            print('\nВведите диапазон цен для поиска '
+                                  'автомобилей.')
+                            left_bound = int(input('\nВведите левую границу '
+                                                   'диапазона (минимальная '
+                                                   'цена):'))
+                                
+                            while True:
+                                try:
+                                    right_bound = int(input('Введите правую '
+                                                           'границу диапазона '
+                                                           '(максимальная '
+                                                           'цена):'))
+                                    break
+                                except ValueError:
+                                    print('Ошибка: нужно ввести число! '
+                                          'Попробуйте ввести правую границу '
+                                          'еще раз.')
 
                             if left_bound < 0 or right_bound < 0:
-                                print(
-                                    '\nОшибка: цена не может быть '
-                                    'отрицательной!')
+                                print('\nОшибка: цена не может быть '
+                                      'отрицательной!')
                                 continue
 
                             if left_bound > right_bound:
-                                print(
-                                    '\nОшибка: левая граница не может быть '
-                                    'больше правой!')
+                                print('\nОшибка: левая граница не может быть '
+                                      'больше правой!')
                                 continue
 
                             sorted_cars = price_mileage(list_cars.copy(),
@@ -188,25 +240,34 @@ while True:
                                                         right_bound)
 
                             if not sorted_cars:
-                                print(
-                                    f'\nВ диапазоне от {left_bound} до {
-                                    right_bound} рублей автомобилей не '
-                                    f'найдено.')
-                                print('\nХотите ввести другой диапазон?')
-                                print('1. Да.')
-                                print('2. Нет.')
-                                retry = int(input('Выберите действие:'))
+                                while True:
+                                    try:
+                                        print(f'\nВ диапазоне от {left_bound} '
+                                              f'до {right_bound} рублей '
+                                              f'автомобилей не найдено.')
+                                        print('\nХотите ввести другой '
+                                              'диапазон?')
+                                        print('1. Да.')
+                                        print('2. Нет.')
+                                        retry = int(input('Выберите '
+                                                         'действие:'))
+                                        if retry == 1:
+                                            break
+                                        elif retry == 2:
+                                            break
+                                        else:
+                                            print('Ошибка: введите 1 или 2!')
+                                    except ValueError:
+                                        print('Ошибка: нужно ввести число!')
                                 if retry == 2:
                                     break
                                 continue
 
-                            print(
-                                f'\nОтчёт, сортирующий автомобили в '
-                                f'диапазоне от {left_bound} до {
-                                right_bound} рублей')
-                            print(
-                                'по цене(по возрастанию) + пробегу('
-                                'по возрастанию):')
+                            print(f'\nОтчёт, сортирующий автомобили в '
+                                  f'диапазоне от {left_bound} до {right_bound}'
+                                  f' рублей')
+                            print('по цене(по возрастанию) + пробегу('
+                                  'по возрастанию):')
                             print('\nОтсортированная автотека выглядит так:')
                             for i, car in enumerate(sorted_cars, start=1):
                                 print(f'\nМашина №{i}:')
@@ -217,35 +278,58 @@ while True:
                                 print(f'Пробег автомобиля: {car["пробег"]}')
                                 print(f'Цена: {car["цена"]}')
 
-                            print('\nХотите сохранить этот отчет в файл?')
-                            print('1. Да.')
-                            print('2. Нет.')
-                            save_choice = int(input('Выберите действие:'))
-                            if save_choice == 1:
-                                filename = input('Введите имя файла ('
-                                                 'например: отчет_диапазон.txt'
-                                                 '): ')
-                                if not filename.endswith('.txt'):
-                                    filename += '.txt'
-                                description = (f'Отчёт, сортирующий '
-                                               f'автомобили в диапазоне от {
-                                               left_bound} до {right_bound} '
-                                               f'рублей по цене(по '
-                                               f'возрастанию) + пробегу(по '
-                                               f'возрастанию)')
-                                save_to_txt(sorted_cars, filename, description)
+                            while True:
+                                try:
+                                    print('\nХотите сохранить этот отчет в '
+                                          'файл?')
+                                    print('1. Да.')
+                                    print('2. Нет.')
+                                    save_choice = int(input('Выберите '
+                                                           'действие:'))
+                                    if save_choice == 1:
+                                        filename = input('Введите имя файла '
+                                                        '(например: '
+                                                        'отчет_диапазон.txt): ')
+                                        if not filename.endswith('.txt'):
+                                            filename += '.txt'
+                                        description = (f'Отчёт, сортирующий '
+                                                      f'автомобили в '
+                                                      f'диапазоне от '
+                                                      f'{left_bound} до '
+                                                      f'{right_bound} рублей '
+                                                      f'по цене(по возрастанию)'
+                                                      f' + пробегу(по '
+                                                      f'возрастанию)')
+                                        save_to_txt(sorted_cars, filename, 
+                                                   description)
+                                        break
+                                    elif save_choice == 2:
+                                        break
+                                    else:
+                                        print('Ошибка: введите 1 или 2!')
+                                except ValueError:
+                                    print('Ошибка: нужно ввести число!')
 
-                            print('\nХотите ввести другой диапазон?')
-                            print('1. Да.')
-                            print('2. Нет.')
-                            another = int(input('Выберите действие:'))
+                            while True:
+                                try:
+                                    print('\nХотите ввести другой диапазон?')
+                                    print('1. Да.')
+                                    print('2. Нет.')
+                                    another = int(input('Выберите действие:'))
+                                    if another == 1:
+                                        break
+                                    elif another == 2:
+                                        break
+                                    else:
+                                        print('Ошибка: введите 1 или 2!')
+                                except ValueError:
+                                    print('Ошибка: нужно ввести число!')
                             if another == 2:
                                 break
 
                         except ValueError:
-                            print(
-                                '\nОшибка: нужно ввести числа! Попробуйте ещё '
-                                'раз.')
+                            print('\nОшибка: нужно ввести число! Попробуйте '
+                                  'еще раз.')
 
                 if sort_button == 4:
                     print('\nВозвращаемся в главное меню...')
@@ -271,4 +355,5 @@ while True:
 
     except ValueError:
         print('\nОшибка: нужно ввести числа! Попробуйте ещё раз.')
+
 
