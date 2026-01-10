@@ -21,15 +21,15 @@ def save_to_txt(sorted_cars, filename, report_description=""):
     try:
         with open(filename, 'w', encoding='utf-8') as file:
             if report_description:
-                file.write(f"{report_description}\n\n")
+                file.write(f'{report_description}\n\n')
             for i, car in enumerate(sorted_cars, start=1):
-                file.write(f"Машина №{i}:\n")
-                file.write(f"Марка машины: {car['марка']}\n")
-                file.write(f"Модель: {car['модель']}\n")
-                file.write(f"Год выпуска: {car['год']}\n")
-                file.write(f"Тип кузова: {car['кузов']}\n")
-                file.write(f"Пробег автомобиля: {car['пробег']}\n")
-                file.write(f"Цена: {car['цена']}\n\n")
+                file.write(f'Машина №{i}:\n')
+                file.write(f'Марка машины: {car["марка"]}\n')
+                file.write(f'Модель: {car["модель"]}\n')
+                file.write(f'Год выпуска: {car["год"]}\n')
+                file.write(f'Тип кузова: {car["кузов"]}\n')
+                file.write(f'Пробег автомобиля: {car["пробег"]}\n')
+                file.write(f'Цена: {car["цена"]}\n\n')
         print(f'Отчет успешно сохранен в файл "{filename}"')
         return True
     except Exception as e:
@@ -86,9 +86,9 @@ while True:
                             'Введите имя файла (например: отчет1.txt): ')
                         if not filename.endswith('.txt'):
                             filename += '.txt'
-                        description = ("Отчёт, сортирующий автомобили по году "
-                                       "выпуска(по убыванию) + цене("
-                                       "по возрастанию)")
+                        description = ('Отчёт, сортирующий автомобили по году '
+                                       'выпуска(по убыванию) + цене('
+                                       'по возрастанию)')
                         save_to_txt(sorted_cars, filename, description)
                     continue
 
@@ -142,13 +142,13 @@ while True:
                                              'отчет_марка.txt): ')
                             if not filename.endswith('.txt'):
                                 filename += '.txt'
-                            description = (f"Отчёт, сортирующий автомобили "
-                                           f"марки {
-                                           choice_button.capitalize()} по "
-                                           f"типу кузова("
-                                           f"по возрастанию) + году выпуска("
-                                           f"по убыванию) + цене(по "
-                                           f"возрастанию)")
+                            description = (f'Отчёт, сортирующий автомобили '
+                                           f'марки {
+                                           choice_button.capitalize()} по '
+                                           f'типу кузова('
+                                           f'по возрастанию) + году выпуска('
+                                           f'по убыванию) + цене(по '
+                                           f'возрастанию)')
                             save_to_txt(sorted_cars, filename, description)
 
                         print('\nХотите выбрать другую марку для отчета?')
@@ -227,12 +227,12 @@ while True:
                                                  '): ')
                                 if not filename.endswith('.txt'):
                                     filename += '.txt'
-                                description = (f"Отчёт, сортирующий "
-                                               f"автомобили в диапазоне от {
-                                               left_bound} до {right_bound} "
-                                               f"рублей по цене(по "
-                                               f"возрастанию) + пробегу(по "
-                                               f"возрастанию)")
+                                description = (f'Отчёт, сортирующий '
+                                               f'автомобили в диапазоне от {
+                                               left_bound} до {right_bound} '
+                                               f'рублей по цене(по '
+                                               f'возрастанию) + пробегу(по '
+                                               f'возрастанию)')
                                 save_to_txt(sorted_cars, filename, description)
 
                             print('\nХотите ввести другой диапазон?')
@@ -271,3 +271,4 @@ while True:
 
     except ValueError:
         print('\nОшибка: нужно ввести числа! Попробуйте ещё раз.')
+
