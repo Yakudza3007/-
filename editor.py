@@ -1,21 +1,25 @@
 def editor_menu(car_list):
     """
-        Предоставляет меню для редактирования базы данных автомобилей.
+    Предоставляет меню для редактирования базы данных автомобилей.
 
-        Параметры:
-        car_list - список словарей с данными об автомобилях.
+    Параметры:
+    car_list - список словарей с данными об автомобилях.
 
-        Возвращает:
-        None - функция изменяет переданный список напрямую.
-        """
+    Возвращает:
+    None - функция изменяет переданный список напрямую.
+    """
     while True:
         print('\n1. Удалить определенный автомобиль из списка.')
         print('2. Добавить новый автомобиль в список.')
         print('3. Отредактировать определенный параметр у автомобиля из '
               'списка.')
         print('4. Вернуться в главное меню.')
-        edit_button = int(input('\nНажмите цифру, соответствующую ващему '
-                                'выбору:'))
+        try:
+            edit_button = int(input('\nНажмите цифру, соответствующую ващему '
+                                    'выбору:'))
+        except ValueError:
+            print('\nОшибка: нужно ввести число!')
+            continue
         if edit_button < 1 or edit_button > 4:
             print('\nОшибка: внимательно перечитайте описание и попробуйте '
                   'ещё раз!')
@@ -82,12 +86,21 @@ def editor_menu(car_list):
 
                     car_list.append(new_car)
                     print('\nМашина успешно добавлена в автотеку.')
-                    print('\nХотите добавить еще одну машину?')
-                    print('1. Да.')
-                    print('2. Нет.')
-                    more_car = int(input('Выберите действие:'))
-                    if more_car == 2:
-                        break
+                    
+                    while True:
+                        print('\nХотите добавить еще одну машину?')
+                        print('1. Да.')
+                        print('2. Нет.')
+                        try:
+                            more_car = int(input('Выберите действие:'))
+                            if more_car == 1:
+                                break
+                            elif more_car == 2:
+                                return
+                            else:
+                                print('Ошибка: введите 1 или 2!')
+                        except ValueError:
+                            print('Ошибка: нужно ввести число!')
 
                 except ValueError:
                     print('\nОшибка: нужно ввести только числа! Попробуйте '
@@ -107,14 +120,13 @@ def editor_menu(car_list):
 
             while True:
                 try:
-                    redact_button = int(
-                        input('\nВведите номер машины, содержание '
-                              'которой вы хотите отредактировать('
-                              '0 - чтобы вернуться в меню редактора):'))
+                    redact_button = int(input('\nВведите номер машины, '
+                                              'содержание которой вы хотите '
+                                              'отредактировать(0 - чтобы '
+                                              'вернуться в меню редактора):'))
                     if redact_button > len(car_list) or redact_button < 0:
-                        print(
-                            '\nОшибка: автомобиля с таким номером не '
-                            'существует!')
+                        print('\nОшибка: автомобиля с таким номером не '
+                              'существует!')
                         continue
                     if redact_button == 0:
                         print('\nВозвращаемся в меню редактора...')
@@ -122,8 +134,8 @@ def editor_menu(car_list):
 
                     while True:
                         button_two = input('\nВведите название параметра, '
-                                           'который вы хотите отредактировать('
-                                           '"в" - чтобы вернуться к выбору '
+                                           'который вы хотите отредактировать'
+                                           '("в" - чтобы вернуться к выбору '
                                            'машины):').lower()
                         if button_two == 'в':
                             print('\nВозвращаемся к выбору машины...')
@@ -131,28 +143,26 @@ def editor_menu(car_list):
 
                         elif button_two in car_list[redact_button - 1]:
                             try:
-                                if isinstance(car_list[redact_button - 1][
-                                                  button_two], str):
-                                    button_str = input(
-                                        '\nВведите значение параметра:')
-                                    car_list[redact_button - 1][
-                                        button_two] = button_str
+                                if isinstance(car_list[redact_button - 1]
+                                              [button_two], str):
+                                    button_str = input('\nВведите значение '
+                                                       'параметра:')
+                                    car_list[redact_button - 1][button_two] = \
+                                        button_str
                                     print('\nПараметр отредактирован.')
-                                elif isinstance(car_list[redact_button - 1][
-                                                    button_two], int):
-                                    button_int = int(
-                                        input('Введите значение параметра:'))
-                                    car_list[redact_button - 1][
-                                        button_two] = button_int
+                                elif isinstance(car_list[redact_button - 1]
+                                                [button_two], int):
+                                    button_int = int(input('Введите значение '
+                                                           'параметра:'))
+                                    car_list[redact_button - 1][button_two] = \
+                                        button_int
                                     print('\nПараметр отредактирован.')
                             except ValueError:
-                                print(
-                                    '\nОшибка: для числовых параметров '
-                                    'введите число!')
+                                print('\nОшибка: для числовых параметров '
+                                      'введите число!')
                         else:
-                            print(
-                                '\nЭтот параметр не предусмотрен нашей '
-                                'программой.')
+                            print('\nЭтот параметр не предусмотрен нашей '
+                                  'программой.')
                             continue
 
                 except ValueError:
@@ -161,3 +171,4 @@ def editor_menu(car_list):
         if edit_button == 4:
             print('\nВы вернулись в главное меню.')
             return
+
